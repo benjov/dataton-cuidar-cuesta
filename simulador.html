@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Módulo 03 · ¿Cuánto vale cuidar? — Cuidar también cuesta</title>
+<style>
+  :root {
+    --bg: #F7F5F0;
+    --surface: #FFFFFF;
+    --surface2: #F0EDE6;
+    --border: #DDD9CF;
+    --text: #1C1A16;
+    --muted: #6B6760;
+    --accent: #185FA5;
+    --accent-bg: #E6F1FB;
+    --accent-dark: #0C447C;
+    --coral: #D85A30;
+    --coral-bg: #FAECE7;
+    --coral-dark: #4A1B0C;
+    --green: #1D9E75;
+    --green-bg: #E1F5EE;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    font-size: 15px;
+    line-height: 1.6;
+  }
+
+  /* ── HEADER ── */
+  header {
+    background: #1C1A16;
+    color: #F7F5F0;
+    padding: 40px 32px 32px;
+  }
+  .eyebrow {
+    font-size: 11px;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    color: #A8A49C;
+    margin-bottom: 10px;
+  }
+  header h1 { font-size: clamp(24px, 4vw, 36px); font-weight: 600; margin-bottom: 8px; }
+  header p { font-size: 14px; color: #C8C4BC; max-width: 560px; }
+
+  /* ── LAYOUT ── */
+  .container { max-width: 860px; margin: 0 auto; padding: 40px 24px; }
+  .section-label {
+    font-size: 11px;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 14px;
+    font-weight: 500;
+  }
+  .block { margin-bottom: 36px; }
+
+  /* ── PROFILE BUTTONS ── */
+  .profile-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 8px;
+  }
+  .prof-btn {
+    padding: 12px 14px;
+    border-radius: 10px;
+    border: 1.5px solid var(--border);
+    background: var(--surface);
+    cursor: pointer;
+    text-align: left;
+    transition: border-color .15s, background .15s;
+  }
+  .prof-btn:hover { background: var(--surface2); border-color: #B8B4AC; }
+  .prof-btn.active { border-color: var(--accent); background: var(--accent-bg); }
+  .pb-name { font-size: 13px; font-weight: 600; color: var(--text); margin-bottom: 2px; }
+  .pb-hrs { font-size: 12px; color: var(--muted); }
+  .prof-btn.active .pb-name { color: var(--accent-dark); }
+
+  /* ── SALARY SLIDER ── */
+  .salary-row {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 10px;
+  }
+  .salary-row label { font-size: 13px; color: var(--muted); white-space: nowrap; min-width: 130px; }
+  .salary-row input[type=range] {
+    flex: 1;
+    -webkit-appearance: none;
+    height: 4px;
+    background: var(--border);
+    border-radius: 2px;
+    outline: none;
+    cursor: pointer;
+  }
+  input[type=range]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    width: 18px; height: 18px;
+    border-radius: 50%;
+    background: var(--accent);
+    cursor: pointer;
+  }
+  .sal-val { font-size: 14px; font-weight: 600; min-width: 90px; text-align: right; color: var(--accent-dark); }
+
+  .preset-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+  .preset-btn {
+    font-size: 12px;
+    padding: 5px 12px;
+    border-radius: 20px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    cursor: pointer;
+    color: var(--muted);
+    transition: all .15s;
+  }
+  .preset-btn:hover { border-color: var(--accent); color: var(--accent); }
+  .preset-btn.sel { background: var(--accent); color: #fff; border-color: var(--accent); }
+
+  /* ── RESULT CARDS ── */
+  .results {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 10px;
+  }
+  .res-card {
+    background: var(--surface2);
+    border-radius: 12px;
+    padding: 16px 18px;
+  }
+  .res-card.accent { background: var(--accent-bg); }
+  .res-label { font-size: 12px; color: var(--muted); margin-bottom: 6px; line-height: 1.4; }
+  .res-value { font-size: 24px; font-weight: 700; color: var(--text); line-height: 1.1; }
+  .res-card.accent .res-value { color: var(--accent-dark); }
+  .res-sub { font-size: 11px; color: var(--muted); margin-top: 5px; }
+
+  /* ── GAP CALLOUT ── */
+  .gap-callout {
+    background: var(--coral-bg);
+    border-left: 3px solid var(--coral);
+    border-radius: 0 10px 10px 0;
+    padding: 14px 18px;
+  }
+  .gap-callout p { font-size: 14px; color: #712B13; line-height: 1.7; }
+  .gap-callout strong { color: var(--coral-dark); }
+
+  /* ── BARS ── */
+  .bar-wrap { margin-bottom: 12px; }
+  .bar-meta { display: flex; justify-content: space-between; align-items: center; margin-bottom: 5px; }
+  .bar-name { font-size: 13px; color: var(--text); }
+  .bar-amt  { font-size: 13px; font-weight: 600; color: var(--text); }
+  .bar-track { background: var(--surface2); border-radius: 4px; height: 10px; overflow: hidden; }
+  .bar-fill  { height: 10px; border-radius: 4px; transition: width .5s ease; }
+
+  /* ── TIME DIST ── */
+  .comp-row { display: flex; align-items: center; gap: 12px; margin-bottom: 10px; }
+  .comp-label { font-size: 13px; color: var(--muted); width: 170px; flex-shrink: 0; }
+  .comp-track { flex: 1; background: var(--surface2); border-radius: 4px; height: 8px; overflow: hidden; }
+  .comp-fill  { height: 8px; border-radius: 4px; transition: width .5s; }
+  .comp-val   { font-size: 13px; font-weight: 600; color: var(--text); width: 80px; text-align: right; flex-shrink: 0; }
+
+  /* ── NOTE ── */
+  .footnote {
+    font-size: 12px;
+    color: var(--muted);
+    border-top: 1px solid var(--border);
+    padding-top: 16px;
+    line-height: 1.7;
+    margin-top: 40px;
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    text-align: center;
+    font-size: 12px;
+    color: var(--muted);
+    padding: 32px 24px;
+    border-top: 1px solid var(--border);
+    margin-top: 20px;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <p class="eyebrow">Módulo 03 · DAT4CCIÓN 2026 · Cuidar también cuesta</p>
+  <h1>¿Cuánto vale cuidar?</h1>
+  <p>Simulador del valor económico del trabajo no remunerado de los hogares en México. Selecciona un perfil y ajusta el salario de referencia.</p>
+</header>
+
+<div class="container">
+
+  <!-- PERFIL -->
+  <div class="block">
+    <p class="section-label">Perfil de persona cuidadora</p>
+    <div class="profile-grid" id="profiles"></div>
+  </div>
+
+  <!-- SALARIO -->
+  <div class="block">
+    <p class="section-label">Salario de referencia</p>
+    <div class="salary-row">
+      <label>$ por hora (MXN)</label>
+      <input type="range" id="sal-slider" min="15" max="120" step="1" value="28">
+      <span class="sal-val" id="sal-display">$28.00/hr</span>
+    </div>
+    <div class="preset-row" id="presets"></div>
+  </div>
+
+  <!-- RESULTADOS -->
+  <div class="block">
+    <p class="section-label">Valor estimado del trabajo no remunerado</p>
+    <div class="results" id="results"></div>
+  </div>
+
+  <!-- BRECHA -->
+  <div class="block">
+    <div class="gap-callout" id="gap-callout"></div>
+  </div>
+
+  <!-- SECTORES -->
+  <div class="block">
+    <p class="section-label">Comparación con sectores económicos (miles de millones MXN)</p>
+    <div id="sectors"></div>
+    <p style="font-size:12px;color:var(--muted);margin-top:8px">TNR ajustado al salario seleccionado; PIB sectorial INEGI SCNM 2023.</p>
+  </div>
+
+  <!-- TIEMPO -->
+  <div class="block">
+    <p class="section-label">Distribución del tiempo semanal — perfil seleccionado</p>
+    <div id="time-dist"></div>
+    <p style="font-size:12px;color:var(--muted);margin-top:8px">Sobre 112 horas de vigilia (168 h/sem − 56 h sueño estimado). Empleo remunerado estimado por perfil según ENOE T4 2024.</p>
+  </div>
+
+  <p class="footnote" id="footnote"></p>
+</div>
+
+<footer>
+  <strong>Cuidar también cuesta · DAT4CCIÓN Datatón Regional para la Igualdad 2026</strong><br>
+  Fabiola Villanueva · Erika Marlen De La Cruz · Diego Alberto Delint · Benjamín Oliva — UNAM · México<br><br>
+  Fuentes: ENUT 2019, ENOE T4 2024, Cuenta Satélite del TNR de los Hogares INEGI 2023, CONASAMI 2024.
+</footer>
+
+<script>
+var profiles = [
+  {id:'mujer-hijos', label:'Mujer con hijos < 6 años', hrs:52.4, sex:'M', empleo:22},
+  {id:'mujer-sin',   label:'Mujer sin hijos menores',  hrs:38.2, sex:'M', empleo:32},
+  {id:'mujer-rural', label:'Mujer zona rural',          hrs:56.8, sex:'M', empleo:18},
+  {id:'hombre-hijos',label:'Hombre con hijos < 6 años',hrs:17.1, sex:'H', empleo:42},
+  {id:'hombre-sin',  label:'Hombre sin hijos menores', hrs:14.2, sex:'H', empleo:44},
+  {id:'promedio-m',  label:'Mujer promedio nacional',  hrs:42.6, sex:'M', empleo:28},
+];
+
+var presets = [
+  {label:'Salario mínimo 2024',              val:28,  note:'CONASAMI, área geográfica general'},
+  {label:'Sector servicios domésticos',      val:21,  note:'ENOE T4 2024, mediana ingreso/hora'},
+  {label:'Salario promedio nacional',        val:52,  note:'ENOE T4 2024, ingreso promedio por hora'},
+  {label:'Trabajo calificado (ref. OIT)',    val:85,  note:'Referencia OIT para valoración de cuidados'},
+];
+
+var sectorPIB = [
+  {name:'Manufactura',             pib:5400, color:'#888780'},
+  {name:'Comercio',                pib:3200, color:'#888780'},
+  {name:'Salud y asistencia',      pib:2100, color:'#888780'},
+  {name:'Educación',               pib:1800, color:'#888780'},
+  {name:'Construcción',            pib:1600, color:'#888780'},
+];
+
+var currentProfile = profiles[5];
+var currentSal = 28;
+var currentPresetIdx = 0;
+
+function fmt(n){ return '$' + Math.round(n).toLocaleString('es-MX'); }
+function fmtB(n){ return '$' + n.toFixed(1) + ' B'; }
+
+function render(){
+  var sal = currentSal;
+  var hrs = currentProfile.hrs;
+  var isM = currentProfile.sex === 'M';
+
+  var anual   = hrs * 52 * sal;
+  var mensual = anual / 12;
+  var diario  = (hrs / 7) * sal;
+
+  var valMujer  = 42.6 * 52 * sal;
+  var valHombre = 14.2 * 52 * sal;
+  var brecha    = valMujer - valHombre;
+  var gapPct    = Math.round(brecha / valMujer * 100);
+
+  var tnrTotal = (sal / 28) * 8500;
+  var tnrMuj   = tnrTotal * 0.73;
+
+  // Resultados
+  document.getElementById('results').innerHTML =
+    '<div class="res-card accent">' +
+      '<div class="res-label">Valor anual estimado</div>' +
+      '<div class="res-value">' + fmt(anual) + '</div>' +
+      '<div class="res-sub">' + Math.round(hrs) + ' hrs/sem · ' + fmt(sal) + '/hr</div>' +
+    '</div>' +
+    '<div class="res-card">' +
+      '<div class="res-label">Equivalente mensual</div>' +
+      '<div class="res-value">' + fmt(mensual) + '</div>' +
+      '<div class="res-sub">No reconocido en el mercado</div>' +
+    '</div>' +
+    '<div class="res-card">' +
+      '<div class="res-label">Equivalente diario</div>' +
+      '<div class="res-value">' + fmt(diario) + '</div>' +
+      '<div class="res-sub">7 días por semana</div>' +
+    '</div>' +
+    '<div class="res-card">' +
+      '<div class="res-label">TNR total mujeres en México</div>' +
+      '<div class="res-value">' + fmtB(tnrMuj / 1000) + '</div>' +
+      '<div class="res-sub">73% de ' + fmtB(tnrTotal / 1000) + ' totales</div>' +
+    '</div>';
+
+  // Callout brecha
+  document.getElementById('gap-callout').innerHTML =
+    '<p>La brecha de valor entre mujer promedio y hombre promedio equivale a ' +
+    '<strong>' + fmt(brecha) + ' MXN al año</strong> por persona — ' +
+    'trabajo realizado y no remunerado ni reconocido. Eso representa ' +
+    '<strong>' + gapPct + '% del valor anual generado por una mujer cuidadora promedio</strong>.</p>';
+
+  // Sectores
+  var maxVal = Math.max(tnrTotal, sectorPIB[0].pib);
+  var secHTML = '<div class="bar-wrap"><div class="bar-meta">' +
+    '<span class="bar-name">Trabajo no remunerado (total)</span>' +
+    '<span class="bar-amt">' + fmtB(tnrTotal / 1000) + '</span></div>' +
+    '<div class="bar-track"><div class="bar-fill" style="width:' + Math.round(tnrTotal / maxVal * 100) + '%;background:#185FA5"></div></div></div>';
+  sectorPIB.forEach(function(s){
+    var w = Math.round(s.pib / maxVal * 100);
+    secHTML += '<div class="bar-wrap"><div class="bar-meta">' +
+      '<span class="bar-name">' + s.name + '</span>' +
+      '<span class="bar-amt">' + fmtB(s.pib / 1000) + '</span></div>' +
+      '<div class="bar-track"><div class="bar-fill" style="width:' + w + '%;background:#888780"></div></div></div>';
+  });
+  document.getElementById('sectors').innerHTML = secHTML;
+
+  // Distribución de tiempo
+  var hrsEmpleo  = currentProfile.empleo;
+  var hrsCuidado = hrs;
+  var hrsLibre   = Math.max(0, 112 - hrsEmpleo - hrsCuidado);
+  var items = [
+    {label:'Empleo remunerado',       hrs:hrsEmpleo,  color:'#1D9E75'},
+    {label:'Trabajo no remunerado',   hrs:hrsCuidado, color:'#185FA5'},
+    {label:'Tiempo libre / descanso', hrs:hrsLibre,   color:'#DDD9CF'},
+  ];
+  var tdHTML = '';
+  items.forEach(function(r){
+    var w = Math.round(r.hrs / 112 * 100);
+    tdHTML += '<div class="comp-row">' +
+      '<span class="comp-label">' + r.label + '</span>' +
+      '<div class="comp-track"><div class="comp-fill" style="width:' + w + '%;background:' + r.color + '"></div></div>' +
+      '<span class="comp-val">' + Math.round(r.hrs) + ' hrs/sem</span>' +
+    '</div>';
+  });
+  document.getElementById('time-dist').innerHTML = tdHTML;
+
+  // Nota
+  document.getElementById('footnote').textContent =
+    'Fórmula: valor anual = horas semanales × 52 semanas × salario por hora. ' +
+    'Horas de trabajo no remunerado: ENUT 2019, promedios ponderados por perfil. ' +
+    'Horas de empleo remunerado: ENOE T4 2024, estimadas por perfil. ' +
+    'Salarios de referencia: CONASAMI 2024 y ENOE T4 2024. ' +
+    'Valor TNR total ajustado proporcionalmente al salario seleccionado sobre base Cuenta Satélite INEGI 2023. ' +
+    'PIB sectorial: SCNM INEGI 2023. Este simulador usa supuestos simplificados con fines ilustrativos y de política pública.';
+}
+
+function buildProfiles(){
+  var grid = document.getElementById('profiles');
+  grid.innerHTML = '';
+  profiles.forEach(function(p){
+    var btn = document.createElement('button');
+    btn.className = 'prof-btn' + (p.id === currentProfile.id ? ' active' : '');
+    btn.innerHTML = '<div class="pb-name">' + p.label + '</div><div class="pb-hrs">' + p.hrs + ' hrs/sem promedio</div>';
+    btn.onclick = function(){
+      currentProfile = p;
+      document.querySelectorAll('.prof-btn').forEach(function(b){ b.classList.remove('active'); });
+      btn.classList.add('active');
+      render();
+    };
+    grid.appendChild(btn);
+  });
+}
+
+function buildPresets(){
+  var row = document.getElementById('presets');
+  row.innerHTML = '';
+  presets.forEach(function(p, i){
+    var btn = document.createElement('button');
+    btn.className = 'preset-btn' + (i === currentPresetIdx ? ' sel' : '');
+    btn.textContent = p.label;
+    btn.title = p.note;
+    btn.onclick = function(){
+      currentPresetIdx = i;
+      currentSal = p.val;
+      document.getElementById('sal-slider').value = p.val;
+      document.getElementById('sal-display').textContent = '$' + p.val.toFixed(2) + '/hr';
+      document.querySelectorAll('.preset-btn').forEach(function(b){ b.classList.remove('sel'); });
+      btn.classList.add('sel');
+      render();
+    };
+    row.appendChild(btn);
+  });
+}
+
+document.getElementById('sal-slider').addEventListener('input', function(){
+  currentSal = parseInt(this.value);
+  document.getElementById('sal-display').textContent = '$' + currentSal.toFixed(2) + '/hr';
+  currentPresetIdx = -1;
+  document.querySelectorAll('.preset-btn').forEach(function(b){ b.classList.remove('sel'); });
+  render();
+});
+
+buildProfiles();
+buildPresets();
+render();
+</script>
+</body>
+</html>

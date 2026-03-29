@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Plan de Trabajo — Cuidar también cuesta · DAT4CCIÓN 2026</title>
+<style>
+  :root {
+    --bg: #F7F5F0;
+    --surface: #FFFFFF;
+    --surface2: #F0EDE6;
+    --border: #DDD9CF;
+    --text: #1C1A16;
+    --muted: #6B6760;
+    --accent: #C4440E;
+    --accent-bg: #FEF0EA;
+    --accent2: #1A5CA8;
+    --accent2-bg: #EAF0FA;
+    --green: #1B6B3A;
+    --green-bg: #EAF5EE;
+    --amber: #8A5000;
+    --amber-bg: #FDF4E3;
+    --purple: #5A3D99;
+    --purple-bg: #F0EBFC;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: var(--bg); color: var(--text); font-size: 15px; line-height: 1.6; }
+
+  header { background: var(--text); color: #F7F5F0; padding: 48px 40px 36px; }
+  header .eyebrow { font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: #A8A49C; margin-bottom: 12px; }
+  header h1 { font-size: clamp(26px, 4vw, 40px); font-weight: 600; line-height: 1.15; margin-bottom: 10px; }
+  header .subtitle { font-size: 14px; color: #C8C4BC; }
+  .header-meta { display: flex; gap: 16px; margin-top: 24px; flex-wrap: wrap; }
+  .meta-pill { display: flex; align-items: center; gap: 6px; background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.12); border-radius: 20px; padding: 5px 14px; font-size: 13px; color: #D4D0C8; }
+  .meta-pill strong { color: #F7F5F0; }
+
+  .container { max-width: 1060px; margin: 0 auto; padding: 0 24px; }
+  section { padding: 40px 0; }
+  section + section { border-top: 1px solid var(--border); }
+  h2 { font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); margin-bottom: 22px; font-weight: 500; }
+
+  /* SYNC STATUS */
+  .sync-bar { background: var(--surface); border-bottom: 1px solid var(--border); padding: 10px 24px; display: flex; align-items: center; gap: 10px; font-size: 13px; color: var(--muted); }
+  .sync-dot { width: 8px; height: 8px; border-radius: 50%; background: #DDD9CF; flex-shrink: 0; transition: background .3s; }
+  .sync-dot.ok { background: #1B6B3A; }
+  .sync-dot.loading { background: #8A5000; animation: pulse .8s infinite; }
+  .sync-dot.error { background: #C4440E; }
+  @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:.4} }
+
+  /* PROGRESO */
+  .stats-row { display: flex; gap: 24px; margin-bottom: 16px; flex-wrap: wrap; }
+  .stat-item { font-size: 13px; color: var(--muted); }
+  .stat-item strong { color: var(--text); font-size: 24px; font-weight: 600; display: block; }
+  .progress-bar-wrap { background: var(--surface2); border-radius: 4px; height: 6px; }
+  .progress-bar { height: 6px; border-radius: 4px; background: var(--accent); transition: width .5s; }
+
+  /* TEAM */
+  .team-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 10px; margin-bottom: 20px; }
+  .team-card { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 14px 16px; display: flex; align-items: center; gap: 12px; }
+  .team-avatar { width: 38px; height: 38px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 600; font-size: 13px; flex-shrink: 0; }
+  .team-name { font-size: 14px; font-weight: 500; }
+  .team-rol { font-size: 12px; color: var(--muted); }
+  .team-count { font-size: 12px; font-weight: 600; margin-top: 3px; }
+
+  /* FILTROS */
+  .actividades-wrapper { display: grid; grid-template-columns: 210px 1fr; gap: 28px; align-items: start; }
+  @media(max-width:700px){ .actividades-wrapper{ grid-template-columns:1fr; } }
+  .filtros { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 16px; position: sticky; top: 20px; }
+  .filtros h3 { font-size: 13px; font-weight: 600; margin-bottom: 12px; }
+  .filtro-btn { display: block; width: 100%; text-align: left; padding: 8px 12px; border-radius: 8px; border: none; background: none; font-family: inherit; font-size: 13px; cursor: pointer; color: var(--text); margin-bottom: 4px; transition: background .15s; }
+  .filtro-btn:hover { background: var(--surface2); }
+  .filtro-btn.active { background: var(--text); color: var(--bg); }
+
+  /* ACTIVIDADES */
+  .actividades-list { display: flex; flex-direction: column; gap: 10px; }
+  .actividad-card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 16px 18px; display: grid; grid-template-columns: 1fr auto; gap: 12px; transition: opacity .3s; }
+  .actividad-card.done { opacity: .5; }
+  .act-top { display: flex; align-items: center; gap: 8px; margin-bottom: 5px; flex-wrap: wrap; }
+  .act-num { font-family: monospace; font-size: 11px; color: var(--muted); background: var(--surface2); padding: 2px 8px; border-radius: 4px; }
+  .act-modulo { font-size: 11px; font-weight: 500; padding: 2px 8px; border-radius: 12px; }
+  .act-title { font-size: 14px; font-weight: 600; margin-bottom: 4px; }
+  .act-desc { font-size: 13px; color: var(--muted); line-height: 1.55; margin-bottom: 8px; }
+  .act-details { display: flex; flex-wrap: wrap; gap: 6px; }
+  .act-detail { font-size: 12px; padding: 3px 10px; border-radius: 20px; background: var(--surface2); color: var(--muted); }
+  .priority-badge { font-size: 11px; font-weight: 500; padding: 3px 10px; border-radius: 20px; }
+  .p-alta { background: var(--accent-bg); color: var(--accent); }
+  .p-media { background: var(--amber-bg); color: var(--amber); }
+
+  .act-asignar { display: flex; flex-direction: column; align-items: flex-end; gap: 8px; min-width: 140px; }
+  .asignar-select { font-family: inherit; font-size: 13px; padding: 6px 10px; border: 1px solid var(--border); border-radius: 8px; background: var(--surface); color: var(--text); cursor: pointer; width: 140px; }
+  .done-check { display: flex; align-items: center; gap: 6px; font-size: 12px; color: var(--muted); cursor: pointer; user-select: none; }
+  .saving-indicator { font-size: 11px; color: var(--amber); height: 14px; }
+
+  .hidden { display: none !important; }
+
+  footer { padding: 32px 24px; text-align: center; font-size: 12px; color: var(--muted); border-top: 1px solid var(--border); margin-top: 40px; }
+</style>
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════════════
+     ⚙️  CONFIGURACIÓN — solo edita esta línea
+     Pega aquí la URL de tu Apps Script deployment
+     ══════════════════════════════════════════════ -->
+<script>
+  var APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbyWX49TeehTmelsyoQGmICsiUSk4t7QudYRXAxaU4K0BD4kXQ644p9c61o82FIHSRDI/exec';
+</script>
+
+<header>
+  <div class="container">
+    <p class="eyebrow">DAT4CCIÓN · Datatón Regional para la Igualdad 2026</p>
+    <h1>Cuidar también cuesta</h1>
+    <p class="subtitle">Plan de trabajo del equipo — sincronizado en tiempo real</p>
+    <div class="header-meta">
+      <div class="meta-pill">📅 Inicio: <strong>29 mar</strong></div>
+      <div class="meta-pill">🏁 MVP: <strong>8 abr</strong></div>
+      <div class="meta-pill">✅ Entrega: <strong>10 abr</strong></div>
+      <div class="meta-pill">👥 <strong>4 integrantes</strong></div>
+    </div>
+  </div>
+</header>
+
+<div class="sync-bar">
+  <div class="sync-dot loading" id="sync-dot"></div>
+  <span id="sync-msg">Conectando con Google Sheets…</span>
+</div>
+
+<section>
+  <div class="container">
+    <h2>Progreso del equipo</h2>
+    <div class="stats-row">
+      <div class="stat-item"><strong id="cnt-total">18</strong>actividades totales</div>
+      <div class="stat-item"><strong id="cnt-done">0</strong>completadas</div>
+      <div class="stat-item"><strong id="cnt-pct">0%</strong>avance</div>
+    </div>
+    <div class="progress-bar-wrap"><div class="progress-bar" id="prog-bar" style="width:0%"></div></div>
+
+    <div class="team-grid" style="margin-top:20px">
+      <div class="team-card">
+        <div class="team-avatar" style="background:#FEF0EA;color:#C4440E;">FV</div>
+        <div><div class="team-name">Fabiola Villanueva</div><div class="team-rol">FES Acatlán</div><div class="team-count" id="cnt-FV" style="color:#C4440E;">0 tareas</div></div>
+      </div>
+      <div class="team-card">
+        <div class="team-avatar" style="background:#EAF0FA;color:#1A5CA8;">EM</div>
+        <div><div class="team-name">Erika Marlen</div><div class="team-rol">FES Acatlán</div><div class="team-count" id="cnt-EM" style="color:#1A5CA8;">0 tareas</div></div>
+      </div>
+      <div class="team-card">
+        <div class="team-avatar" style="background:#EAF5EE;color:#1B6B3A;">DA</div>
+        <div><div class="team-name">Diego Alberto</div><div class="team-rol">FES Aragón</div><div class="team-count" id="cnt-DA" style="color:#1B6B3A;">0 tareas</div></div>
+      </div>
+      <div class="team-card">
+        <div class="team-avatar" style="background:#F0EBFC;color:#5A3D99;">BO</div>
+        <div><div class="team-name">Benjamín Oliva</div><div class="team-rol">Fac. Economía</div><div class="team-count" id="cnt-BO" style="color:#5A3D99;">0 tareas</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="container">
+    <h2>Actividades · asignación y seguimiento</h2>
+    <div class="actividades-wrapper">
+      <div class="filtros">
+        <h3>Filtrar por</h3>
+        <p style="font-size:12px;color:var(--muted);margin-bottom:8px">Responsable</p>
+        <button class="filtro-btn active" onclick="filtrar('all',this)">Todos</button>
+        <button class="filtro-btn" onclick="filtrar('FV',this)">Fabiola (FV)</button>
+        <button class="filtro-btn" onclick="filtrar('EM',this)">Erika Marlen (EM)</button>
+        <button class="filtro-btn" onclick="filtrar('DA',this)">Diego Alberto (DA)</button>
+        <button class="filtro-btn" onclick="filtrar('BO',this)">Benjamín (BO)</button>
+        <hr style="margin:12px 0;border:none;border-top:1px solid var(--border);">
+        <p style="font-size:12px;color:var(--muted);margin-bottom:8px">Fase</p>
+        <button class="filtro-btn" onclick="filtrar('fase-1',this)">Fase 1: Datos</button>
+        <button class="filtro-btn" onclick="filtrar('fase-2',this)">Fase 2: Análisis</button>
+        <button class="filtro-btn" onclick="filtrar('fase-3',this)">Fase 3: MVP</button>
+        <button class="filtro-btn" onclick="filtrar('fase-4',this)">Fase 4: Pulido</button>
+        <hr style="margin:12px 0;border:none;border-top:1px solid var(--border);">
+        <button class="filtro-btn" onclick="filtrar('pendiente',this)">Solo pendientes</button>
+      </div>
+
+      <div class="actividades-list" id="act-list"></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <strong>Cuidar también cuesta · DAT4CCIÓN 2026</strong><br>
+  Fabiola Villanueva · Erika Marlen De La Cruz · Diego Alberto Delint · Benjamín Oliva — UNAM · México<br>
+  <span style="font-size:11px;margin-top:6px;display:block">Sincronizado con Google Sheets · Los cambios se guardan automáticamente</span>
+</footer>
+
+<script>
+/* ─────────────────────────────────────────────
+   DATOS DE ACTIVIDADES
+───────────────────────────────────────────── */
+var ACTIVIDADES = [
+  {id:'A-01', fase:'fase-1', titulo:'Descargar y explorar Cuenta Satélite del TNR', desc:'Tabulados de la Cuenta Satélite del Trabajo No Remunerado de los Hogares de México (INEGI, 2019–2024). Identificar tablas de valor total por actividad, sexo y relación con el PIB.', detalles:['29–30 mar','inegi.org.mx','Excel / CSV'], prioridad:'alta'},
+  {id:'A-02', fase:'fase-1', titulo:'Descargar y limpiar ENUT 2019 y 2024', desc:'Microdatos ENUT. Variables clave: horas de trabajo doméstico y cuidados, sexo, edad, presencia de hijos, localidad, entidad. Construir tabla limpia lista para análisis.', detalles:['29–31 mar','inegi.org.mx/programas/enut/','DBF / CSV + diccionario'], prioridad:'alta'},
+  {id:'A-03', fase:'fase-1', titulo:'Descargar y limpiar ENOE T4 2024', desc:'Microdatos ENOE cuarto trimestre 2024. Variables: participación laboral, horas trabajadas, formalidad, ingreso por hora, presencia de hijos. Unir tabla de hogares con tabla de personas.', detalles:['29–31 mar','inegi.org.mx/programas/enoe/','DBF / CSV, 4 tablas'], prioridad:'alta'},
+  {id:'A-04', fase:'fase-1', titulo:'Obtener GeoJSON de entidades y datos estatales', desc:'Descargar polígonos de 32 estados (INEGI Marco Geoestadístico). Obtener tabulados estatales de horas de TNR y participación laboral femenina. Verificar claves de entidad.', detalles:['30–31 mar','inegi.org.mx','GeoJSON + CSV'], prioridad:'media'},
+  {id:'A-05', fase:'fase-2', titulo:'Calcular KPIs troncales del módulo de valuación', desc:'Desde Cuenta Satélite: valor total y per cápita del TNR por sexo; razón TNR/PIB por año; participación femenina en el valor total. Fórmula base del simulador. Documentar supuestos.', detalles:['1–3 abr','Python / R / Excel','Tabla para dashboard'], prioridad:'alta'},
+  {id:'A-06', fase:'fase-2', titulo:'Calcular brechas de tiempo por perfil (ENUT)', desc:'Promedios ponderados de horas semanales de TNR por sexo, grupo de edad, presencia de hijos, urbano/rural. Calcular razón mujeres/hombres en cada corte. Exportar tabla por entidad.', detalles:['1–3 abr','Python (pandas) / R','CSV con todos los cruces'], prioridad:'alta'},
+  {id:'A-07', fase:'fase-2', titulo:'Calcular indicadores de inserción laboral (ENOE)', desc:'Tasa de participación laboral femenina; tasa de informalidad por sexo y presencia de hijos; ingreso promedio por hora; horas trabajadas en empleo remunerado. Comparar mujeres con/sin hijos menores de 6 años.', detalles:['1–3 abr','Python / R / Stata','Tabla resumen + serie trimestral'], prioridad:'alta'},
+  {id:'A-08', fase:'fase-2', titulo:'Construir datos estatales para el mapa', desc:'Consolidar en tabla con clave de entidad: horas TNR por sexo, brecha, participación laboral femenina, informalidad femenina. Validar 32 estados. Unir con GeoJSON.', detalles:['2–4 abr','Python / R','JSON listo para Flourish'], prioridad:'alta'},
+  {id:'A-09', fase:'fase-2', titulo:'Construir escenarios de política (módulo 06)', desc:'3 escenarios cuantitativos con supuestos explícitos: redistribución intrahogar, expansión de guarderías, inserción formal. Usar rangos, no causalidad exacta.', detalles:['3–4 abr','Excel / Python','Tabla con rangos'], prioridad:'media'},
+  {id:'A-10', fase:'fase-3', titulo:'Estructurar el dashboard en Flourish (arquitectura)', desc:'Definir navegación de 6 secciones. Establecer paleta de colores, tipografía y estilo visual. Construir layout vacío que los módulos llenarán. Debe funcionar en móvil. Publicar URL.', detalles:['5–6 abr','Flourish Studio','URL publicada'], prioridad:'alta'},
+  {id:'A-11', fase:'fase-3', titulo:'Construir Módulo 01 y 03 (KPIs + simulador)', desc:'Pantalla de aterrizaje con KPIs grandes. Simulador interactivo: slider de salario → valor anual en tiempo real. Comparación del TNR frente a sectores económicos.', detalles:['5–7 abr','HTML/JS + Flourish','Diferenciador clave'], prioridad:'alta'},
+  {id:'A-12', fase:'fase-3', titulo:'Construir Módulo 02 (¿Quién cuida?) con filtros', desc:'Módulo de perfil con filtros interactivos: sexo, edad, presencia de hijos, urbano/rural. Gráfico se actualiza al cambiar filtros. Barras apiladas o pequeños múltiplos.', detalles:['5–7 abr','Flourish / D3'], prioridad:'alta'},
+  {id:'A-13', fase:'fase-3', titulo:'Construir Módulo 04 (costo laboral)', desc:'Visualización que conecta carga de cuidados con resultados laborales. Scatter o barras comparando participación laboral e informalidad en mujeres con/sin hijos. Línea de tiempo 2010–2024.', detalles:['5–7 abr','Flourish / Datawrapper'], prioridad:'alta'},
+  {id:'A-14', fase:'fase-3', titulo:'Construir Módulo 05 — mapa coroplético interactivo', desc:'Mapa de 32 entidades con relleno por variable seleccionable. Tooltip al hacer clic con 4–5 indicadores. Ranking lateral ordenable.', detalles:['6–8 abr','Flourish Maps','Módulo más memorable'], prioridad:'alta'},
+  {id:'A-15', fase:'fase-3', titulo:'Construir Módulo 06 — escenarios de política', desc:'3 escenarios con sliders interactivos y resultado en tiempo real. Texto corto de evidencia por escenario. Frase de cierre para el jurado.', detalles:['6–8 abr','HTML/JS o Flourish'], prioridad:'media'},
+  {id:'A-16', fase:'fase-4', titulo:'Revisión de narrativa y coherencia entre módulos', desc:'Todo el equipo: verificar que los 6 módulos cuenten una historia progresiva. Consistencia de números entre módulos. Textos de contexto. Pie de fuente en cada gráfico.', detalles:['8–9 abr','Todo el equipo'], prioridad:'alta'},
+  {id:'A-17', fase:'fase-4', titulo:'Preparar nota metodológica y ficha técnica', desc:'Documento de 1–2 páginas: fuentes, año de referencia, supuestos del simulador y escenarios, limitaciones, justificación de variables. Se entrega junto con el dashboard.', detalles:['8–10 abr','Google Docs / PDF'], prioridad:'alta'},
+  {id:'A-18', fase:'fase-4', titulo:'Pruebas técnicas, accesibilidad y publicación final', desc:'Verificar que el dashboard carga en Chrome, Firefox y Safari. Probar en móvil. Revisar contraste de colores (WCAG AA). Verificar tooltips y filtros. Publicar URL final.', detalles:['9–10 abr','Chrome DevTools','URL final verificada'], prioridad:'media'},
+];
+
+var FASE_COLORES = {
+  'fase-1': {bg:'#FEF0EA', color:'#C4440E', label:'Fase 1'},
+  'fase-2': {bg:'#EAF0FA', color:'#1A5CA8', label:'Fase 2'},
+  'fase-3': {bg:'#EAF5EE', color:'#1B6B3A', label:'Fase 3'},
+  'fase-4': {bg:'#F0EBFC', color:'#5A3D99', label:'Fase 4'},
+};
+
+/* ─────────────────────────────────────────────
+   ESTADO LOCAL (se sincroniza con Sheets)
+───────────────────────────────────────────── */
+var estado = {}; // { 'A-01': { responsable: 'FV', done: false }, ... }
+var filtroActual = 'all';
+var guardando = {};
+
+function setSyncStatus(status, msg) {
+  var dot = document.getElementById('sync-dot');
+  var txt = document.getElementById('sync-msg');
+  dot.className = 'sync-dot ' + status;
+  txt.textContent = msg;
+}
+
+/* ─────────────────────────────────────────────
+   LEER DESDE GOOGLE SHEETS
+───────────────────────────────────────────── */
+function cargarDesdeSheets() {
+  if (APPS_SCRIPT_URL === 'PEGA_AQUI_TU_URL_DE_APPS_SCRIPT') {
+    setSyncStatus('error', 'Configura la URL de Apps Script en el código (línea 9)');
+    return;
+  }
+  setSyncStatus('loading', 'Sincronizando…');
+  fetch(APPS_SCRIPT_URL)
+    .then(function(r){ return r.json(); })
+    .then(function(rows) {
+      rows.forEach(function(row) {
+        if (row.id) {
+          estado[row.id] = {
+            responsable: row.responsable || '',
+            done: row.done === 'TRUE' || row.done === true,
+          };
+        }
+      });
+      renderTodo();
+      setSyncStatus('ok', 'Sincronizado · ' + new Date().toLocaleTimeString('es-MX'));
+    })
+    .catch(function() {
+      setSyncStatus('error', 'Error de conexión — los cambios se guardan localmente');
+      renderTodo();
+    });
+}
+
+/* ─────────────────────────────────────────────
+   GUARDAR EN GOOGLE SHEETS
+───────────────────────────────────────────── */
+function guardarEnSheets(id) {
+  if (APPS_SCRIPT_URL === 'PEGA_AQUI_TU_URL_DE_APPS_SCRIPT') return;
+  var ind = document.getElementById('saving-' + id);
+  if (ind) ind.textContent = 'Guardando…';
+  guardando[id] = true;
+
+  fetch(APPS_SCRIPT_URL, {
+    method: 'POST',
+    body: JSON.stringify({
+      id: id,
+      responsable: estado[id] ? estado[id].responsable : '',
+      done: estado[id] ? estado[id].done : false,
+    }),
+  })
+  .then(function(r){ return r.json(); })
+  .then(function() {
+    guardando[id] = false;
+    if (ind) ind.textContent = '✓ Guardado';
+    setTimeout(function(){ if (ind) ind.textContent = ''; }, 2000);
+    setSyncStatus('ok', 'Guardado · ' + new Date().toLocaleTimeString('es-MX'));
+  })
+  .catch(function() {
+    guardando[id] = false;
+    if (ind) ind.textContent = '⚠ Error al guardar';
+    setSyncStatus('error', 'Error al guardar — reintenta');
+  });
+}
+
+/* ─────────────────────────────────────────────
+   RENDERIZAR TARJETAS
+───────────────────────────────────────────── */
+function renderTodo() {
+  var list = document.getElementById('act-list');
+  list.innerHTML = '';
+
+  ACTIVIDADES.forEach(function(act) {
+    var st = estado[act.id] || {responsable:'', done:false};
+    var fc = FASE_COLORES[act.fase];
+
+    var card = document.createElement('div');
+    card.className = 'actividad-card' + (st.done ? ' done' : '');
+    card.setAttribute('data-tags', act.fase + (st.responsable ? ' ' + st.responsable : '') + (st.done ? ' done' : ' pendiente'));
+    card.id = 'card-' + act.id;
+
+    var detallesHTML = act.detalles.map(function(d){
+      return '<span class="act-detail">' + d + '</span>';
+    }).join('');
+
+    card.innerHTML =
+      '<div>' +
+        '<div class="act-top">' +
+          '<span class="act-num">' + act.id + '</span>' +
+          '<span class="act-modulo" style="background:' + fc.bg + ';color:' + fc.color + '">' + fc.label + '</span>' +
+          '<span class="priority-badge ' + (act.prioridad==='alta'?'p-alta':'p-media') + '">' + (act.prioridad==='alta'?'Alta':'Media') + '</span>' +
+        '</div>' +
+        '<div class="act-title">' + act.titulo + '</div>' +
+        '<div class="act-desc">' + act.desc + '</div>' +
+        '<div class="act-details">' + detallesHTML + '</div>' +
+      '</div>' +
+      '<div class="act-asignar">' +
+        '<select class="asignar-select" id="sel-' + act.id + '" onchange="onAsignar(this,\'' + act.id + '\')">' +
+          '<option value="">— Asignar —</option>' +
+          '<option value="FV"' + (st.responsable==='FV'?' selected':'') + '>Fabiola (FV)</option>' +
+          '<option value="EM"' + (st.responsable==='EM'?' selected':'') + '>Erika Marlen (EM)</option>' +
+          '<option value="DA"' + (st.responsable==='DA'?' selected':'') + '>Diego Alberto (DA)</option>' +
+          '<option value="BO"' + (st.responsable==='BO'?' selected':'') + '>Benjamín (BO)</option>' +
+        '</select>' +
+        '<label class="done-check">' +
+          '<input type="checkbox" ' + (st.done?'checked':'') + ' onchange="onDone(this,\'' + act.id + '\')">' +
+          ' Completada' +
+        '</label>' +
+        '<div class="saving-indicator" id="saving-' + act.id + '"></div>' +
+      '</div>';
+
+    list.appendChild(card);
+  });
+
+  aplicarFiltro();
+  actualizarContadores();
+}
+
+/* ─────────────────────────────────────────────
+   EVENTOS
+───────────────────────────────────────────── */
+function onAsignar(sel, id) {
+  if (!estado[id]) estado[id] = {responsable:'', done:false};
+  estado[id].responsable = sel.value;
+  var card = document.getElementById('card-' + id);
+  var tags = card.getAttribute('data-tags').replace(/\b(FV|EM|DA|BO)\b/g,'').trim();
+  if (sel.value) tags += ' ' + sel.value;
+  card.setAttribute('data-tags', tags);
+  guardarEnSheets(id);
+  actualizarContadores();
+}
+
+function onDone(cb, id) {
+  if (!estado[id]) estado[id] = {responsable:'', done:false};
+  estado[id].done = cb.checked;
+  var card = document.getElementById('card-' + id);
+  card.classList.toggle('done', cb.checked);
+  var tags = card.getAttribute('data-tags').replace(/\b(done|pendiente)\b/g,'').trim();
+  tags += cb.checked ? ' done' : ' pendiente';
+  card.setAttribute('data-tags', tags);
+  guardarEnSheets(id);
+  actualizarContadores();
+}
+
+/* ─────────────────────────────────────────────
+   FILTRO
+───────────────────────────────────────────── */
+function filtrar(tag, btn) {
+  filtroActual = tag;
+  document.querySelectorAll('.filtro-btn').forEach(function(b){ b.classList.remove('active'); });
+  if (btn) btn.classList.add('active');
+  aplicarFiltro();
+}
+
+function aplicarFiltro() {
+  document.querySelectorAll('.actividad-card').forEach(function(card) {
+    if (filtroActual === 'all') {
+      card.classList.remove('hidden');
+    } else {
+      var tags = (card.getAttribute('data-tags') || '').split(' ');
+      card.classList.toggle('hidden', !tags.includes(filtroActual));
+    }
+  });
+}
+
+/* ─────────────────────────────────────────────
+   CONTADORES
+───────────────────────────────────────────── */
+function actualizarContadores() {
+  var total = ACTIVIDADES.length;
+  var done = ACTIVIDADES.filter(function(a){ return estado[a.id] && estado[a.id].done; }).length;
+  var pct = Math.round(done / total * 100);
+  document.getElementById('cnt-total').textContent = total;
+  document.getElementById('cnt-done').textContent = done;
+  document.getElementById('cnt-pct').textContent = pct + '%';
+  document.getElementById('prog-bar').style.width = pct + '%';
+
+  ['FV','EM','DA','BO'].forEach(function(sig){
+    var n = ACTIVIDADES.filter(function(a){ return estado[a.id] && estado[a.id].responsable === sig; }).length;
+    var el = document.getElementById('cnt-' + sig);
+    if (el) el.textContent = n + (n===1?' tarea':' tareas');
+  });
+}
+
+/* ─────────────────────────────────────────────
+   ARRANQUE + AUTO-REFRESH cada 30s
+───────────────────────────────────────────── */
+cargarDesdeSheets();
+setInterval(cargarDesdeSheets, 30000);
+</script>
+</body>
+</html>
